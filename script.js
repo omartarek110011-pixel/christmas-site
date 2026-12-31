@@ -1,6 +1,5 @@
 const FIRST_SEEN_DATE = "2025-09-06";
 const FIRST_LOVE_DATE = "2026-01-23";
-const NEW_YEAR_UNLOCK_AT = "2026-12-30T00:00:00";
 const WHATSAPP_NUMBER = "201044169317";
 const PINNED_QA_ANSWERS = [
   {
@@ -54,6 +53,19 @@ const MEMORIES_DATA = [
   { file: "كنا بنعمل كل حاجه مع بعض دايما.jpg", type: "image", title: "كل حاجة سوا", note: "كنا بنعمل كل حاجة مع بعض دايمًا." },
   { file: "كنت بحب المشروب ده اوي كنت عايزها تجربو.mp4", type: "video", title: "كت بحبها وكان لازم تجربيها ", note: "كنت بحب المشروب ده أوي وكنت عايزها تجربه." },
   { file: "هي الكتبتلي الورقه دي وفضلت محافظ عليها.jpg", type: "image", title: "الورقة", note: "هي اللي كتبتلي الورقة دي وفضلت محافظ عليها." }
+];
+
+const BONUS_LETTER_PAGES = [
+  "حبيبتي، وأجمل حاجة حصلتلي، وأحنّ قلب عرفته، وأقرب إنسانة لروحي، كل سنة وإنتي حبيبتي، وكل سنة وإنتي أجمل حاجة في أيامي، وكل سنة وإنتي الإنسانة اللي مهما حاولت أوصف مكانتها عندي، هتفضل كل الكلمات أقل بكتير من اللي جوايا ليكي.",
+  "عارفة يا حبيبتي، سنة جديدة بتبدأ، والناس كلها بتتمنى حاجات كتير لنفسها، بس أنا لما بفكر في السنة الجديدة، مش بييجي في بالي غير إنتي. بفكر في ضحكتك اللي بتقدر تغيّر يومي كله، في صوتك اللي بيطمن قلبي، في تفاصيلك الصغيرة اللي يمكن إنتي متعرفيش إنها بالنسبالي بالدنيا كلها، وفي فكرة إن فيه إنسانة في العالم ده قدرت تدخل قلبي بالشكل ده، وتبقى جزء من أحلامي وأيامي وكل حاجة بتمنى إنها تحصل في المستقبل.",
+  "أنا مش عايز أقولك كل سنة وإنتي معايا وخلاص، أنا عايز أقولك إني بتمنى أفضل الشخص اللي قلبك يطمنله، واللي تحسي معاه إن الدنيا مهما كانت صعبة، لسه فيها حضن أمان، ولسه فيه قلب بيحبك بصدق، ولسه فيه حد شايفك أجمل من كل الظروف، ومتمسك بيكي مش علشان كل الأيام حلوة، لكن علشان إنتي بالنسبالي تستاهلي الحب في كل الأيام، الحلوة والصعبة، السهلة واللي بتختبر صبرنا.",
+  "يا حبيبتي، لو كان بإيدي أديكي حاجة واحدة في السنة الجديدة، كنت هديكي القدرة إنك تشوفي نفسك بعيني، علشان تعرفي إنتي جميلة قد إيه، وغالية قد إيه، وقد إيه وجودك بيفرق معايا. كنت هخليكي تشوفي نفسك في قلبي، علشان تفهمي ليه مجرد رسالة منك ممكن تفرحني، وليه زعلك بيوجعني، وليه رضاكي بيفرق معايا، وليه وسط كل الناس والدوشة والحاجات اللي بتحصل في حياتي، بيفضل ليكي مكان لوحدك محدش يعرف يقرب منه.",
+  "أنا مش بوعدك إن السنة الجديدة هتكون كلها ضحك وفرحة، ولا إننا عمرنا ما هنختلف، لأن الحب الحقيقي مش إننا نعيش من غير مشاكل، الحب الحقيقي إننا لما الدنيا تضغط علينا، نفضل فاكرين إننا بنحب بعض، وإن الشخص اللي قدامنا مش عدونا، وإننا نقدر نتكلم ونفهم بعض ونصلح اللي اتكسر بدل ما نسيب المسافات تكبر بينا. وأنا بتمنى أكون ليكي في السنة دي قلب يحتويكي، وكتف تسندي عليه، وشخص يسمعك حتى وإنتي مش عارفة تعبّري عن اللي جواكي، وشخص يحاول يفهمك حتى في الأوقات اللي بتبقي فيها صعبة على نفسك.",
+  "ونفسي السنة دي أشوفك مبسوطة بجد، أشوف كل حاجة نفسك فيها بتقرب منك، وأشوف عينيكي بتلمع من الفرحة، وأكون من الناس اللي بتشاركك اللحظات الحلوة دي. نفسي لما تفتكري السنة دي بعد وقت طويل، تبتسمي وتفتكري إن كان فيها قلب بيحبك، وبيفرح لفرحتك، وبيتمنى ليكي الخير حتى في التفاصيل اللي محدش بياخد باله منها.",
+  "ولو سألتيني إيه أمنيتي لينا في السنة الجديدة، هقولك إني بتمنى نفضل نختار بعض، كل يوم، مش بالكلام بس، لكن بالأفعال، بالاهتمام، بالصبر، بالاحتواء، وبإننا مننساش قيمة بعض مهما اتعودنا على وجود بعض. بتمنى نعدّي أيام كتير سوا، ونضحك على حاجات تافهة، ونحكي لبعض عن أحلامنا، ونحقق حاجات كنا زمان بنتكلم عنها، ونبص في يوم من الأيام لورا ونقول: الحمد لله إننا استحملنا، وإننا مديناش لليأس فرصة ياخد مننا حاجة حلوة.",
+  "أنا بحبك يا حبيبتي، وبحب إنك إنتي بالذات اللي ليها المكان ده جوايا. بحب وجودك في حياتي، وبحب كل ذكرى حلوة بينا، وبحب حتى التفاصيل اللي يمكن تبان عادية لأي حد غيرنا، لأنها لما بتكون معاكي بتبقى مختلفة. ولو الأيام اللي فاتت كان فيها أي تقصير مني، أو لحظة حسستك فيها إنك مش غالية كفاية، فأتمنى السنة الجديدة تكون فرصة أوريكي فيها بحقيقي وبأفعالي إنك تستاهلي مني أحسن من مجرد كلام حلو بيتقال في مناسبة.\n\nوصدقيني، أنا مش عايزك تكوني سعيدة معايا في ليلة رأس السنة بس، أنا عايزك تكوني سعيدة في الأيام العادية، في نص الأسبوع، في لحظات تعبك، وفي الأيام اللي مفيهاش أي مناسبة. عايز أحبك بطريقة تحسسك بالراحة مش بالخوف، وبالأمان مش بالحيرة، وبإنك متقدّرة ومسموعة ومحبوبة، مش إنك مضطرة كل شوية تسألي نفسك إذا كنتي لسه مهمة عندي ولا لأ.",
+  "يا أجمل نصيب أتمنى إنه يكمل معايا، كل سنة وإنتي حبيبتي وصاحبتي وأمنيتي الحلوة وسط كل اللي بتمناه. كل سنة وإنتي أقرب لقلبي، وأقرب لأحلامك، وأقرب لكل فرحة تستاهليها. ويا رب السنة الجديدة متاخدش مننا حاجة حلوة، ويا رب تعوّضنا عن كل لحظة زعل، وتفرّح قلوبنا، وتكتب لينا أيام نكون فيها مطمنين على بعض، وفخورين ببعض، ومبسوطين إننا موجودين في حياة بعض.\n\nولو الزمن رجع بيا لأول لحظة عرفتك فيها، وأنا عارف كل اللي هحسه ناحيتك، وكل اللحظات اللي هتفرق معايا بسببك، وكل الحب اللي هيكبر جوايا ليكي، هتمنى برضه إني أعرفك، وإن يبقى لينا حكاية، وإن قلبي يلاقي قلبك وسط كل الزحمة دي.",
+  "كل سنة وإنتي حبيبتي، وكل سنة وإنتي من أجمل أقداري، وكل سنة وأنا بتمنى ليكي الخير والفرحة وراحة البال من كل قلبي.\n\nوأهم حاجة عايزك تعرفيها وإنتي داخلة سنة جديدة، إنك مش مجرد شخص بحبه وخلاص، إنتي إنسانة ليها قيمة كبيرة في حياتي، وليها مكانة مش بتتقاس بعدد الأيام ولا بعدد الرسائل، مكانة بتتقاس بكل مرة قلبي افتكرك فيها وابتسم، وبكل مرة تمنيتلك فيها الخير، وبكل حلم جميل تخيلتك جزء منه.\n\nسنة جديدة بتبدأ، وأنا مش عارف مخبيالنا فيها إيه، لكن عارف إن فيه أمنية واحدة هتفضل في قلبي: إنك تكوني بخير، وإن قلبك يفضل مبسوط، وإننا نعرف نحافظ على الحب اللي بينا، وإن الأيام الجاية تدينا أسباب أكتر نحب بعض ونتمسك ببعض.\n\nبحبك يا حبيبتي، أكتر من إن رسالة تقدر تحكي، وأكتر من إن ليلة واحدة تقدر توصف، وكل سنة وإنتي حتة من قلبي، وأجمل دعوة بدعيها من غير ما أحتاج أقولها بصوت عالي.\n\nكل سنة وإنتي حبيبتي النهارده، وبكرة، وفي كل سنة جاية ربنا يكتبها لينا."
 ];
 
 function showPage(pageId) {
@@ -140,34 +152,61 @@ document.querySelectorAll(".universe-card").forEach((card) => {
   });
 });
 
+/* محرك الكتابة الموحد (إيقاع موقع الصلح + توسيط العناوين) */
 const letterPages = Array.from(document.querySelectorAll(".letter-page"));
-let typingTimer = null, activeTypingEl = null, activeTypingFull = "";
+let typingTimer = null;
+let activeTypingEl = null;
+let activeTypingFull = "";
+
+function formatLetterHtml(text) {
+  return text
+    .split("\n")
+    .map((line) => {
+      const trimmed = line.trim();
+      if (!trimmed) return "";
+      if (trimmed.includes("—") || trimmed.startsWith("يا أمورتي")) {
+        return `<div class="letter-heading">${trimmed}</div>`;
+      }
+      return `<p class="letter-line">${trimmed}</p>`;
+    })
+    .filter(Boolean)
+    .join("");
+}
 
 function stopTypingAndReveal() {
-  if (typingTimer) { clearInterval(typingTimer); typingTimer = null; }
+  if (typingTimer) {
+    clearInterval(typingTimer);
+    typingTimer = null;
+  }
   if (activeTypingEl) {
-    activeTypingEl.innerHTML = activeTypingFull.replace(/\n/g, "<br>");
+    activeTypingEl.innerHTML = formatLetterHtml(activeTypingFull);
     activeTypingEl = null;
     activeTypingFull = "";
   }
 }
 
-function typeLetterPage(page) {
+function startTypewriter(textEl, raw, animate = true) {
   stopTypingAndReveal();
-  const textEl = page?.querySelector(".letter-text");
   if (!textEl) return;
-  const raw = textEl.dataset.fullText || "";
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    textEl.innerHTML = raw.replace(/\n/g, "<br>");
+  if (!animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    textEl.innerHTML = formatLetterHtml(raw);
     return;
   }
-  activeTypingEl = textEl; activeTypingFull = raw; textEl.innerHTML = "";
+  activeTypingEl = textEl;
+  activeTypingFull = raw;
+  textEl.innerHTML = "";
   let i = 0;
   typingTimer = setInterval(() => {
-    i += 2;
-    textEl.innerHTML = raw.slice(0, i).replace(/\n/g, "<br>");
+    i += 1;
+    textEl.innerHTML = formatLetterHtml(raw.slice(0, i));
     if (i >= raw.length) stopTypingAndReveal();
-  }, 18);
+  }, 45);
+}
+
+function typeLetterPage(page) {
+  const textEl = page?.querySelector(".letter-text");
+  if (!textEl) return;
+  startTypewriter(textEl, textEl.dataset.fullText || "", true);
 }
 
 function updateLetterNavState(activeIndex) {
@@ -191,6 +230,49 @@ function goToLetterPage(index) {
   updateLetterNavState(safeIndex);
   typeLetterPage(targetPage);
 }
+
+let bonusIndex = 0;
+const bonusTextEl = document.getElementById("bonusLetterText");
+const bonusCounterEl = document.getElementById("bonusCounter");
+const bonusProgressBarEl = document.getElementById("bonusProgressBar");
+const bonusPrevBtn = document.getElementById("bonusPrevBtn");
+const bonusRevealBtn = document.getElementById("bonusRevealBtn");
+const bonusNextBtn = document.getElementById("bonusNextBtn");
+
+function goToBonusPage(index, animate = true) {
+  const total = BONUS_LETTER_PAGES.length || 1;
+  bonusIndex = Math.max(0, Math.min(index, total - 1));
+  if (bonusCounterEl) bonusCounterEl.textContent = `صفحة ${bonusIndex + 1} من ${total}`;
+  if (bonusProgressBarEl) bonusProgressBarEl.style.width = `${((bonusIndex + 1) / total) * 100}%`;
+  if (bonusPrevBtn) bonusPrevBtn.disabled = bonusIndex === 0;
+  if (bonusNextBtn) bonusNextBtn.textContent = bonusIndex === total - 1 ? "رجوع للنهاية ❤️" : "الجزء اللي بعده 💌";
+  showPage("bonusLetter");
+  startTypewriter(bonusTextEl, BONUS_LETTER_PAGES[bonusIndex], animate);
+}
+
+document.getElementById("openBonusLetterBtn")?.addEventListener("click", () => {
+  goToBonusPage(0, true);
+  celebrate(10);
+});
+bonusPrevBtn?.addEventListener("click", () => {
+  if (bonusIndex > 0) goToBonusPage(bonusIndex - 1, true);
+});
+bonusRevealBtn?.addEventListener("click", () => {
+  if (activeTypingEl === bonusTextEl) stopTypingAndReveal();
+  else startTypewriter(bonusTextEl, BONUS_LETTER_PAGES[bonusIndex], true);
+});
+bonusNextBtn?.addEventListener("click", () => {
+  if (activeTypingEl === bonusTextEl) { stopTypingAndReveal(); return; }
+  if (bonusIndex < BONUS_LETTER_PAGES.length - 1) goToBonusPage(bonusIndex + 1, true);
+  else showPage("final");
+});
+document.getElementById("bonusLetterPaper")?.addEventListener("click", () => {
+  if (activeTypingEl === bonusTextEl) stopTypingAndReveal();
+});
+document.getElementById("backFromBonusBtn")?.addEventListener("click", () => {
+  stopTypingAndReveal();
+  showPage("final");
+});
 
 document.getElementById("toFunny")?.addEventListener("click", () => { stopTypingAndReveal(); showPage("funny"); });
 document.getElementById("toUniverse")?.addEventListener("click", () => { stopTypingAndReveal(); showPage("universe"); });
@@ -219,6 +301,12 @@ letterPages.forEach((page, index) => {
     if (activeTypingEl === page.querySelector(".letter-text")) stopTypingAndReveal();
   });
   page.querySelector('[data-letter-action="prev"]')?.addEventListener("click", () => goToLetterPage(index - 1));
+  page.querySelector('[data-letter-action="reveal"]')?.addEventListener("click", () => {
+    const textEl = page.querySelector(".letter-text");
+    if (!textEl) return;
+    if (activeTypingEl === textEl) stopTypingAndReveal();
+    else typeLetterPage(page);
+  });
   page.querySelector('[data-letter-action="next"]')?.addEventListener("click", () => {
     if (activeTypingEl === page.querySelector(".letter-text")) { stopTypingAndReveal(); return; }
     goToLetterPage(index + 1);
@@ -264,30 +352,11 @@ const nyGateTimer = document.getElementById("nyGateTimer");
 const nyGateStatus = document.getElementById("nyGateStatus");
 const openNewYearBtn = document.getElementById("openNewYearBtn");
 
-function isNewYearUnlocked() {
-  const target = new Date(NEW_YEAR_UNLOCK_AT);
-  return Number.isNaN(target.getTime()) || Date.now() >= target.getTime();
-}
-
 function updateNyGateTimer() {
-  const target = new Date(NEW_YEAR_UNLOCK_AT);
-  if (!nyGateTimer || Number.isNaN(target.getTime())) return;
-  const diff = target.getTime() - Date.now();
-  if (diff <= 0) { nyGateTimer.textContent = "🎉 فتح خلاص! جاهز ليكي"; return; }
-  const sec = Math.floor(diff / 1000);
-  const d = Math.floor(sec / 86400);
-  const h = Math.floor((sec % 86400) / 3600);
-  const m = Math.floor((sec % 3600) / 60);
-  const s = sec % 60;
-  nyGateTimer.textContent = `باقي ${d}ي : ${String(h).padStart(2, "0")}س : ${String(m).padStart(2, "0")}د : ${String(s).padStart(2, "0")}ث`;
+  if (nyGateTimer) nyGateTimer.textContent = "🎉 الجزء ده مفتوح دلوقتي وجاهز ليكي";
 }
 
 openNewYearBtn?.addEventListener("click", () => {
-  if (!isNewYearUnlocked()) {
-    nyGateStatus?.classList.remove("hidden");
-    if (nyGateStatus) nyGateStatus.textContent = "🔒 الجزء ده مش هيفتح غير يوم 31 ديسمبر الساعة 12:00 اهدي شويه😒 .";
-    return;
-  }
   nyGateStatus?.classList.add("hidden");
   showPage("newyear");
   celebrate(14);
@@ -372,7 +441,7 @@ document.querySelectorAll("[data-ny-tab]").forEach((tab) => {
 });
 
 const flipLetters = [
-  { title: "رسالة ليلة 31 ديسمبر", body: "أحلى حاجة كسبتها السنة دي والقبلها إنك كنتي فيهم. السنة الجديدة جاية ومعاها أمل إني أشوف ضحكتك في كل مكان." },
+  { title: "رسالة 2027", body: "أحلى حاجة كسبتها السنة دي والقبلها إنك كنتي فيهم. السنة الجديدة جاية ومعاها أمل إني أشوف ضحكتك في كل مكان." },
   { title: "وعد 2027", body: "هنعمل صور جديدة، وهنضحك على نفس الهزار، وهفضل جنبك في كل خطوة." },
   { title: "أمنية صغيرة", body: "ربنا يحفظك ويريح بالك، وتفضلي دايمًا أحلى صدفة حصلتلي." },
   {
@@ -484,7 +553,6 @@ document.addEventListener("DOMContentLoaded", () => {
   renderFlipCard();
   renderNyQuestion();
   updateNyGateTimer();
-  setInterval(updateNyGateTimer, 1000);
   setInterval(updateStoryCounter, 3600000);
 });
 
@@ -653,16 +721,6 @@ document.addEventListener("DOMContentLoaded", () => {
     ).join("");
   }
 
-  document.getElementById("saveYourTurnBtn")?.addEventListener("click", () => {
-    const text = (ytInput?.value || "").trim();
-    if (!text) return;
-    notes.unshift({ text, date: new Date().toLocaleDateString("ar-EG") });
-    write(KEYS.yourTurn, notes);
-    ytInput.value = "";
-    renderNotes();
-    celebrate(4);
-  });
-
   const QUESTION_BANK = [
     "1. ايه اكتر حاجه حصلت مش هتنسيها السنه دي؟",
     "2. إيه النفسك يحصل في السنه الجديده؟",
@@ -715,24 +773,15 @@ document.addEventListener("DOMContentLoaded", () => {
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
   });
 
-  document.getElementById("copyQaCodeBtn")?.addEventListener("click", async () => {
-    const q = (qInput?.value || "").trim();
-    const a = (aInput?.value || "").trim();
-    if (!q || !a) {
-      if (qaStatus) qaStatus.textContent = "اكتب السؤال والرد الأول عشان أجهز الكود.";
-      return;
-    }
-    const snippet = `{ q: ${JSON.stringify(q)}, a: ${JSON.stringify(a)}, date: "${new Date().toISOString().slice(0, 10)}" },`;
-    try {
-      await navigator.clipboard.writeText(snippet);
-      if (qaStatus) qaStatus.textContent = "✅ اتنسخ السطر — الزقه جوه PINNED_QA_ANSWERS في script.js.";
-    } catch {
-      if (qaStatus) qaStatus.textContent = snippet;
-    }
-  });
-
   document.getElementById("sendYourTurnWhatsAppBtn")?.addEventListener("click", () => {
     const draft = (ytInput?.value || "").trim();
+    if (draft) {
+      notes.unshift({ text: draft, date: new Date().toLocaleDateString("ar-EG") });
+      write(KEYS.yourTurn, notes);
+      ytInput.value = "";
+      renderNotes();
+      celebrate(4);
+    }
     const textToSend = draft || notes[0]?.text || "";
     if (!textToSend) { alert("اكتبي رسالة الأول عشان تتبعت على واتساب."); return; }
     const msg = `✍️ رسالة من «دورك» (موقع 2027):\n${textToSend}`;
