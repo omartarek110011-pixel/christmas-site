@@ -601,7 +601,7 @@ document.addEventListener("DOMContentLoaded", () => {
   overlay.innerHTML = `
     <div class="expired-card">
       <div class="lock-icon" id="siteLockTrigger">🔒</div>
-      <h2>انتهى وقت فتح الموقع</h2>
+      <h2> مبقاش موجود انا اسف 😞💔</h2>
      <p>انا اسف علي كل حاجه وحشه شوفتيها معايا حقك تبعدي عني  انا مكنتش استهلك ومحولتش افرحك بس انا اتكستر اوي امبارح ومش هقدر انسي اني مبقاش ليا مكان في حياتك انتي صح الانسان مش بزرار .</p>
       <div class="expired-meta">الحالة: مغلق (انتهت )</div>
       <div class="gate-actions">
