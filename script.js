@@ -1,7 +1,7 @@
 const FIRST_SEEN_DATE = "2025-09-06";
 const FIRST_LOVE_DATE = "2026-01-23";
 const WHATSAPP_NUMBER = "201044169317";
-const SITE_SECRET_PASSCODE = "01099887766";
+const SITE_SECRET_PASSCODE = "My girl 651998";
 const SITE_UNLOCK_STORAGE_KEY = "tasneem_site_unlocked_v1";
 const APOLOGY_SITE_URL = "https://omartarek110011-pixel.github.io/I-m-sorry/"; // حط لينك موقع الاعتذار هنا
 const WA_FEEDBACK_MESSAGE = "الموقع يفرق معايا اوي";
