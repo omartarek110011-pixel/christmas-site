@@ -4,6 +4,7 @@ const WHATSAPP_NUMBER = "201044169317";
 const SITE_SECRET_PASSCODE = "01099887766";
 const SITE_UNLOCK_STORAGE_KEY = "tasneem_site_unlocked_v1";
 const APOLOGY_SITE_URL = "https://omartarek110011-pixel.github.io/I-m-sorry/"; // حط لينك موقع الاعتذار هنا
+const WA_FEEDBACK_MESSAGE = "الموقع يفرق معايا اوي";
 
 const PINNED_QA_ANSWERS = [
   {
@@ -235,7 +236,7 @@ function goToLetterPage(index) {
   typeLetterPage(targetPage);
 }
 
-/* الرسالة الإضافية (مفتوحة بدون قفل) */
+/* الرسالة الإضافية */
 let bonusIndex = 0;
 const bonusTextEl = document.getElementById("bonusLetterText");
 const bonusCounterEl = document.getElementById("bonusCounter");
@@ -561,7 +562,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setInterval(updateStoryCounter, 3600000);
 });
 
-/* قفل أول الموقع المخفي + زراري الاعتذار والخروج */
+/* قفل/بوابة موقع الكريسماس + 3 أزرار مرتبة */
 (function initSiteGate() {
   function isSiteUnlocked() {
     try {
@@ -589,11 +590,14 @@ document.addEventListener("DOMContentLoaded", () => {
     #siteExpiredOverlay p { color: #e8d5b7; font-size: 14px; line-height: 2; }
     #siteExpiredOverlay .expired-meta { margin-top: 14px; padding: 8px 14px; border-radius: 999px; display: inline-block; background: rgba(228,194,122,.12); color: #E4C27A; font-size: 12px; font-weight: 700; }
     #siteExpiredOverlay .gate-actions { display: flex; flex-direction: column; gap: 12px; margin-top: 22px; }
+    #siteExpiredOverlay .gate-btn-wa { display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 13px 22px; border-radius: 999px; text-decoration: none; background: linear-gradient(135deg, #25D366, #128C7E); color: #fff; font-weight: 800; font-size: 15px; border: none; cursor: pointer; }
     #siteExpiredOverlay .gate-btn-primary { display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 13px 22px; border-radius: 999px; text-decoration: none; background: linear-gradient(135deg, #d7a65c, #f8dfb0); color: #2f151d; font-weight: 800; font-size: 15px; border: none; cursor: pointer; }
     #siteExpiredOverlay .gate-btn-secondary { width: 100%; padding: 12px 20px; border-radius: 999px; border: 1px solid rgba(228,194,122,.35); background: rgba(228,194,122,.08); color: #FAF0D7; font-weight: 700; font-size: 14px; cursor: pointer; }
     #siteExpiredOverlay .exit-note { margin-top: 12px; font-size: 13px; color: #E4C27A; font-weight: 600; }
   `;
   document.head.appendChild(style);
+
+  const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WA_FEEDBACK_MESSAGE)}`;
 
   const overlay = document.createElement("div");
   overlay.id = "siteExpiredOverlay";
@@ -601,12 +605,13 @@ document.addEventListener("DOMContentLoaded", () => {
   overlay.innerHTML = `
     <div class="expired-card">
       <div class="lock-icon" id="siteLockTrigger">🔒</div>
-      <h2> مبقاش موجود انا اسف 😞💔</h2>
-     <p>انا اسف علي كل حاجه وحشه شوفتيها معايا حقك تبعدي عني  انا مكنتش استهلك ومحولتش افرحك بس انا اتكستر اوي امبارح ومش هقدر انسي اني مبقاش ليا مكان في حياتك انتي صح الانسان مش بزرار .</p>
-      <div class="expired-meta">الحالة: مغلق (انتهت )</div>
+      <h2>مبقاش موجود انا اسف 😞💔</h2>
+      <p>انا اسف علي كل حاجه وحشه شوفتيها معايا حقك تبعدي عني انا مكنتش استهلك ومحولتش افرحك بس انا اتكستر اوي امبارح ومش هقدر انسي اني مبقاش ليا مكان في حياتك انتي صح الانسان مش بزرار .</p>
+      <div class="expired-meta">لو يفرقلك ياريت تعرفيني 🙏🏻</div>
       <div class="gate-actions">
+        <a class="gate-btn-wa" id="waFeedbackLink" href="${waHref}" target="_blank" rel="noopener noreferrer">💬 لو عايزه الموقع  </a>
         <a class="gate-btn-primary" id="apologySiteLink" href="${APOLOGY_SITE_URL}" rel="noopener noreferrer">💌 روحي لموقع الاعتذار</a>
-        <button type="button" class="gate-btn-secondary" id="exitBrowserBtn">🚪 خروج من المتصفح</button>
+        <button type="button" class="gate-btn-secondary" id="exitBrowserBtn">🚪  لو مش فارقلك تقدري تخرجي </button>
       </div>
       <div class="exit-note hidden" id="exitFallbackNote">المتصفح منع الإغلاق التلقائي — يمكنك إغلاق التبويب الآن.</div>
     </div>
