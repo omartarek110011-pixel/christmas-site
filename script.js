@@ -1,8 +1,8 @@
 const FIRST_SEEN_DATE = "2025-09-06";
 const FIRST_LOVE_DATE = "2026-01-23";
 const WHATSAPP_NUMBER = "201044169317";
-const BONUS_SECRET_PASSCODE = "259200651998";
-const BONUS_UNLOCK_STORAGE_KEY = "tasneem_bonus_unlocked_v1";
+const SITE_SECRET_PASSCODE = "259200651998";
+const SITE_UNLOCK_STORAGE_KEY = "tasneem_site_unlocked_v1";
 
 const PINNED_QA_ANSWERS = [
   {
@@ -234,7 +234,7 @@ function goToLetterPage(index) {
   typeLetterPage(targetPage);
 }
 
-/* قفل الرسالة الأخيرة المخفي */
+/* الرسالة الإضافية (مفتوحة بدون قفل) */
 let bonusIndex = 0;
 const bonusTextEl = document.getElementById("bonusLetterText");
 const bonusCounterEl = document.getElementById("bonusCounter");
@@ -243,105 +243,7 @@ const bonusPrevBtn = document.getElementById("bonusPrevBtn");
 const bonusRevealBtn = document.getElementById("bonusRevealBtn");
 const bonusNextBtn = document.getElementById("bonusNextBtn");
 
-function isBonusUnlocked() {
-  try {
-    return sessionStorage.getItem(BONUS_UNLOCK_STORAGE_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
-
-function setBonusUnlocked(val) {
-  try {
-    if (val) sessionStorage.setItem(BONUS_UNLOCK_STORAGE_KEY, "1");
-    else sessionStorage.removeItem(BONUS_UNLOCK_STORAGE_KEY);
-  } catch {}
-}
-
-function ensureBonusExpiredModal() {
-  if (document.getElementById("bonusExpiredModal")) return;
-
-  const style = document.createElement("style");
-  style.textContent = `
-    #bonusExpiredModal { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 18px; background: rgba(10,8,6,.86); backdrop-filter: blur(10px); }
-    #bonusExpiredModal.hidden { display: none !important; }
-    #bonusExpiredModal .expired-card { width: 100%; max-width: 440px; padding: 30px 22px; border-radius: 26px; border: 1px solid rgba(228,194,122,.35); background: #211811; color: #FAF0D7; text-align: center; box-shadow: 0 24px 80px rgba(0,0,0,.6); }
-    #bonusExpiredModal .lock-icon { font-size: 48px; margin-bottom: 10px; user-select: none; cursor: default; }
-    #bonusExpiredModal h3 { color: #F5E0B5; font-size: 22px; margin-bottom: 10px; }
-    #bonusExpiredModal p { color: #e8d5b7; font-size: 14px; line-height: 2; }
-    #bonusExpiredModal .expired-meta { margin-top: 12px; padding: 8px 14px; border-radius: 999px; display: inline-block; background: rgba(228,194,122,.12); color: #E4C27A; font-size: 12px; font-weight: 700; }
-  `;
-  document.head.appendChild(style);
-
-  const modal = document.createElement("div");
-  modal.id = "bonusExpiredModal";
-  modal.className = "hidden";
-  modal.innerHTML = `
-    <div class="expired-card">
-      <div class="lock-icon" id="bonusLockTrigger">🔒</div>
-      <h3>انتهى وقت فتح الرسالة</h3>
-      <p>الرسالة دي كان ليها معاد محدد للفتح والوقت بتاعها خلص خلاص، ومبقاش متاح فتحها تاني.</p>
-      <div class="expired-meta">الحالة: مغلقة (انتهت الفترة)</div>
-      <button type="button" class="main-button" id="closeBonusExpiredBtn">رجوع</button>
-    </div>
-  `;
-  document.body.appendChild(modal);
-
-  let lockTaps = 0;
-  let lockTimer = null;
-
-  document.getElementById("bonusLockTrigger")?.addEventListener("click", () => {
-    lockTaps += 1;
-    clearTimeout(lockTimer);
-    lockTimer = setTimeout(() => { lockTaps = 0; }, 1200);
-    if (lockTaps >= 3) {
-      lockTaps = 0;
-      const entered = window.prompt("أدخل الرمز:");
-      if (entered !== null && window.unlockBonusLetter(entered.trim())) {
-        modal.classList.add("hidden");
-      }
-    }
-  });
-
-  document.getElementById("closeBonusExpiredBtn")?.addEventListener("click", () => {
-    modal.classList.add("hidden");
-  });
-
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) modal.classList.add("hidden");
-  });
-}
-
-function showBonusExpiredModal() {
-  ensureBonusExpiredModal();
-  document.getElementById("bonusExpiredModal")?.classList.remove("hidden");
-}
-
-window.unlockBonusLetter = function (passcode) {
-  if (String(passcode || "").trim() === BONUS_SECRET_PASSCODE) {
-    setBonusUnlocked(true);
-    document.getElementById("bonusExpiredModal")?.classList.add("hidden");
-    renderBonusPage(0, true);
-    celebrate(10);
-    return true;
-  }
-  return false;
-};
-
-window.lockBonusLetter = function () {
-  setBonusUnlocked(false);
-  stopTypingAndReveal();
-  showPage("final");
-};
-
-document.addEventListener("keydown", (e) => {
-  if (e.altKey && e.shiftKey && (e.key === "B" || e.key === "b")) {
-    const entered = window.prompt("أدخل الرمز:");
-    if (entered !== null) window.unlockBonusLetter(entered.trim());
-  }
-});
-
-function renderBonusPage(index, animate = true) {
+function goToBonusPage(index, animate = true) {
   const total = BONUS_LETTER_PAGES.length || 1;
   bonusIndex = Math.max(0, Math.min(index, total - 1));
   if (bonusCounterEl) bonusCounterEl.textContent = `صفحة ${bonusIndex + 1} من ${total}`;
@@ -352,16 +254,9 @@ function renderBonusPage(index, animate = true) {
   startTypewriter(bonusTextEl, BONUS_LETTER_PAGES[bonusIndex], animate);
 }
 
-function goToBonusPage(index, animate = true) {
-  if (!isBonusUnlocked()) {
-    showBonusExpiredModal();
-    return;
-  }
-  renderBonusPage(index, animate);
-}
-
 document.getElementById("openBonusLetterBtn")?.addEventListener("click", () => {
   goToBonusPage(0, true);
+  celebrate(10);
 });
 bonusPrevBtn?.addEventListener("click", () => {
   if (bonusIndex > 0) goToBonusPage(bonusIndex - 1, true);
@@ -665,49 +560,76 @@ document.addEventListener("DOMContentLoaded", () => {
   setInterval(updateStoryCounter, 3600000);
 });
 
-(function initHomePasscode() {
-  const HOME_PASSCODE = "651998";
+/* قفل أول الموقع المخفي */
+(function initSiteGate() {
+  function isSiteUnlocked() {
+    try {
+      return sessionStorage.getItem(SITE_UNLOCK_STORAGE_KEY) === "1";
+    } catch {
+      return false;
+    }
+  }
+
+  function setSiteUnlocked(val) {
+    try {
+      if (val) sessionStorage.setItem(SITE_UNLOCK_STORAGE_KEY, "1");
+      else sessionStorage.removeItem(SITE_UNLOCK_STORAGE_KEY);
+    } catch {}
+  }
+
   const style = document.createElement("style");
   style.textContent = `
-    body.home-locked { overflow: hidden; }
-    #homePassOverlay { position: fixed; inset: 0; z-index: 9998; display: flex; align-items: center; justify-content: center; padding: 20px; background: radial-gradient(circle at 50% 20%, rgba(228,194,122,.22), transparent 55%), rgba(16,12,9,.96); backdrop-filter: blur(14px); }
-    #homePassOverlay.hidden { display: none; }
-    #homePassOverlay .pass-card { width: 100%; max-width: 420px; padding: 32px 22px; border-radius: 26px; border: 1px solid rgba(228,194,122,.35); background: rgba(38,28,20,.92); color: #FAF0D7; text-align: center; box-shadow: 0 24px 80px rgba(0,0,0,.55); }
-    #homePassOverlay h2 { margin: 8px 0; color: #F5E0B5; font-size: 26px; }
-    #homePassOverlay p { color: #e8d5b7; font-size: 14px; }
-    #homePassOverlay .row { display: flex; gap: 8px; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
-    #homePassOverlay input { width: 190px; padding: 10px 14px; border-radius: 999px; border: 1px solid rgba(228,194,122,.4); background: rgba(0,0,0,.35); color: #FAF0D7; text-align: center; font-family: 'Cairo', sans-serif; outline: none; }
-    #homePassOverlay button { padding: 10px 20px; border-radius: 999px; border: none; background: linear-gradient(135deg, #d7a65c, #f8dfb0); color: #2f151d; font-weight: 800; cursor: pointer; font-family: 'Cairo', sans-serif; }
-    #homePassOverlay .err { margin-top: 10px; color: #ffb4a2; font-size: 13px; font-weight: 700; }
-    #homePassOverlay .hidden { display: none; }
+    body.site-locked { overflow: hidden; }
+    #siteExpiredOverlay { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 18px; background: radial-gradient(circle at 50% 20%, rgba(228,194,122,.22), transparent 55%), rgba(16,12,9,.96); backdrop-filter: blur(14px); }
+    #siteExpiredOverlay.hidden { display: none !important; }
+    #siteExpiredOverlay .expired-card { width: 100%; max-width: 440px; padding: 32px 22px; border-radius: 26px; border: 1px solid rgba(228,194,122,.35); background: #211811; color: #FAF0D7; text-align: center; box-shadow: 0 24px 80px rgba(0,0,0,.6); }
+    #siteExpiredOverlay .lock-icon { font-size: 50px; margin-bottom: 10px; user-select: none; cursor: default; }
+    #siteExpiredOverlay h2 { color: #F5E0B5; font-size: 24px; margin-bottom: 10px; }
+    #siteExpiredOverlay p { color: #e8d5b7; font-size: 14px; line-height: 2; }
+    #siteExpiredOverlay .expired-meta { margin-top: 14px; padding: 8px 14px; border-radius: 999px; display: inline-block; background: rgba(228,194,122,.12); color: #E4C27A; font-size: 12px; font-weight: 700; }
   `;
   document.head.appendChild(style);
 
   const overlay = document.createElement("div");
-  overlay.id = "homePassOverlay";
+  overlay.id = "siteExpiredOverlay";
+  overlay.className = "hidden";
   overlay.innerHTML = `
-    <div class="pass-card">
-      <div style="font-size:48px;">🔐</div>
-      <h2>أهلاً يا بنتي</h2>
-      <p>اكتبي الباسورد عشان تفتحي المفاجأة</p>
-      <div class="row">
-        <input type="password" id="homePassInput" placeholder="الباسورد..." autocomplete="off">
-        <button type="button" id="homePassBtn">دخول</button>
-      </div>
-      <div class="err hidden" id="homePassErr">الباسورد غلط، جربي تاني 😅</div>
+    <div class="expired-card">
+      <div class="lock-icon" id="siteLockTrigger">🔒</div>
+      <h2>مبقاش شغال 😞💔</h2>
+      <p>انا اسف علي كل حاجه وحشه شوفتيها معايا حقك تبعدي عني  انا مكنتش استهلك ومحولتش افرحك بس انا اتكستر اوي امبارح ومش هقدر انسي اني مبقاش ليا مكان في حياتك انتي صح الانسان مش بزرار .</p>
+      <div class="expired-meta">الحالة: مغلق (انتهت )</div>
     </div>
   `;
   document.body.appendChild(overlay);
-  document.body.classList.add("home-locked");
 
-  const input = document.getElementById("homePassInput");
-  const btn = document.getElementById("homePassBtn");
-  const err = document.getElementById("homePassErr");
-
-  function verify() {
-    if ((input.value || "").trim() === HOME_PASSCODE) {
+  function applyGateState() {
+    if (isSiteUnlocked()) {
       overlay.classList.add("hidden");
-      document.body.classList.remove("home-locked");
+      document.body.classList.remove("site-locked");
+    } else {
+      overlay.classList.remove("hidden");
+      document.body.classList.add("site-locked");
+    }
+  }
+
+  let lockTaps = 0;
+  let lockTimer = null;
+  document.getElementById("siteLockTrigger")?.addEventListener("click", () => {
+    lockTaps += 1;
+    clearTimeout(lockTimer);
+    lockTimer = setTimeout(() => { lockTaps = 0; }, 1200);
+    if (lockTaps >= 3) {
+      lockTaps = 0;
+      const entered = window.prompt("أدخل الرمز:");
+      if (entered !== null) window.unlockSite(entered.trim());
+    }
+  });
+
+  window.unlockSite = function (passcode) {
+    if (String(passcode || "").trim() === SITE_SECRET_PASSCODE) {
+      setSiteUnlocked(true);
+      applyGateState();
       const bgMusic = document.getElementById("backgroundMusic");
       const statusEl = document.getElementById("musicStatus");
       if (bgMusic && bgMusic.paused) {
@@ -718,14 +640,27 @@ document.addEventListener("DOMContentLoaded", () => {
           }
         }).catch(() => {});
       }
-    } else {
-      err.classList.remove("hidden");
-      input.select();
+      celebrate(10);
+      return true;
     }
-  }
+    return false;
+  };
 
-  btn.addEventListener("click", verify);
-  input.addEventListener("keydown", (e) => { if (e.key === "Enter") verify(); });
+  window.lockSite = function () {
+    setSiteUnlocked(false);
+    applyGateState();
+  };
+
+  window.unlockBonusLetter = window.unlockSite;
+
+  document.addEventListener("keydown", (e) => {
+    if (e.altKey && e.shiftKey && (e.key === "B" || e.key === "b")) {
+      const entered = window.prompt("أدخل الرمز:");
+      if (entered !== null) window.unlockSite(entered.trim());
+    }
+  });
+
+  applyGateState();
 })();
 
 (function initNewYearExtras() {
