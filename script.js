@@ -1,10 +1,7 @@
 const FIRST_SEEN_DATE = "2025-09-06";
 const FIRST_LOVE_DATE = "2026-01-23";
 const WHATSAPP_NUMBER = "201044169317";
-const SITE_SECRET_PASSCODE = "My girl 651998";
-const SITE_UNLOCK_STORAGE_KEY = "tasneem_site_unlocked_v1";
-const APOLOGY_SITE_URL = "https://omartarek110011-pixel.github.io/I-m-sorry/"; // حط لينك موقع الاعتذار هنا
-const WA_FEEDBACK_MESSAGE = "الموقع يفرق معايا اوي";
+const APOLOGY_SITE_URL = "https://omartarek110011-pixel.github.io/I-m-sorry/";
 
 const PINNED_QA_ANSWERS = [
   {
@@ -101,7 +98,18 @@ const effects = document.getElementById("effects");
 const backgroundMusic = document.getElementById("backgroundMusic");
 const musicStatus = document.getElementById("musicStatus");
 
-startButton?.addEventListener("click", () => showPage("gift"));
+startButton?.addEventListener("click", () => {
+  showPage("gift");
+  if (backgroundMusic && backgroundMusic.paused) {
+    backgroundMusic.play().then(() => {
+      if (musicStatus) {
+        musicStatus.innerHTML = "🎵 <b>إنتي أجمل نساء الدنيا</b> ❤️";
+        musicStatus.style.color = "#E4C27A";
+      }
+    }).catch(() => {});
+  }
+});
+
 document.getElementById("skipToSecretBtn")?.addEventListener("click", () => {
   stopTypingAndReveal();
   resetSecretBox();
@@ -551,6 +559,23 @@ function celebrate(count = 8) {
 }
 backgroundMusic?.addEventListener("error", () => { if (musicStatus) musicStatus.textContent = "⚠️ تعذّر تحميل الأغنية"; });
 
+/* زر الانتقال لموقع الاعتذار فقط في صفحة النهاية */
+(function initApologyLinkButton() {
+  const finalEl = document.getElementById("final");
+  if (!finalEl) return;
+
+  const actionsEl = finalEl.querySelector(".final-actions");
+  const apologyLink = document.createElement("a");
+  apologyLink.className = "main-button";
+  apologyLink.style.textDecoration = "none";
+  apologyLink.href = APOLOGY_SITE_URL;
+  apologyLink.rel = "noopener noreferrer";
+  apologyLink.textContent = "💌 روحي لموقع الاعتذار";
+
+  if (actionsEl) actionsEl.prepend(apologyLink);
+  else finalEl.appendChild(apologyLink);
+})();
+
 document.addEventListener("DOMContentLoaded", () => {
   showFunnyQuestion();
   updateStoryCounter();
@@ -561,133 +586,6 @@ document.addEventListener("DOMContentLoaded", () => {
   updateNyGateTimer();
   setInterval(updateStoryCounter, 3600000);
 });
-
-/* قفل/بوابة موقع الكريسماس + 3 أزرار مرتبة */
-(function initSiteGate() {
-  function isSiteUnlocked() {
-    try {
-      return sessionStorage.getItem(SITE_UNLOCK_STORAGE_KEY) === "1";
-    } catch {
-      return false;
-    }
-  }
-
-  function setSiteUnlocked(val) {
-    try {
-      if (val) sessionStorage.setItem(SITE_UNLOCK_STORAGE_KEY, "1");
-      else sessionStorage.removeItem(SITE_UNLOCK_STORAGE_KEY);
-    } catch {}
-  }
-
-  const style = document.createElement("style");
-  style.textContent = `
-    body.site-locked { overflow: hidden; }
-    #siteExpiredOverlay { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 18px; background: radial-gradient(circle at 50% 20%, rgba(228,194,122,.22), transparent 55%), rgba(16,12,9,.96); backdrop-filter: blur(14px); }
-    #siteExpiredOverlay.hidden { display: none !important; }
-    #siteExpiredOverlay .expired-card { width: 100%; max-width: 460px; padding: 34px 24px; border-radius: 26px; border: 1px solid rgba(228,194,122,.35); background: #211811; color: #FAF0D7; text-align: center; box-shadow: 0 24px 80px rgba(0,0,0,.6); }
-    #siteExpiredOverlay .lock-icon { font-size: 50px; margin-bottom: 10px; user-select: none; cursor: default; }
-    #siteExpiredOverlay h2 { color: #F5E0B5; font-size: 24px; margin-bottom: 10px; }
-    #siteExpiredOverlay p { color: #e8d5b7; font-size: 14px; line-height: 2; }
-    #siteExpiredOverlay .expired-meta { margin-top: 14px; padding: 8px 14px; border-radius: 999px; display: inline-block; background: rgba(228,194,122,.12); color: #E4C27A; font-size: 12px; font-weight: 700; }
-    #siteExpiredOverlay .gate-actions { display: flex; flex-direction: column; gap: 12px; margin-top: 22px; }
-    #siteExpiredOverlay .gate-btn-wa { display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 13px 22px; border-radius: 999px; text-decoration: none; background: linear-gradient(135deg, #25D366, #128C7E); color: #fff; font-weight: 800; font-size: 15px; border: none; cursor: pointer; }
-    #siteExpiredOverlay .gate-btn-primary { display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 13px 22px; border-radius: 999px; text-decoration: none; background: linear-gradient(135deg, #d7a65c, #f8dfb0); color: #2f151d; font-weight: 800; font-size: 15px; border: none; cursor: pointer; }
-    #siteExpiredOverlay .gate-btn-secondary { width: 100%; padding: 12px 20px; border-radius: 999px; border: 1px solid rgba(228,194,122,.35); background: rgba(228,194,122,.08); color: #FAF0D7; font-weight: 700; font-size: 14px; cursor: pointer; }
-    #siteExpiredOverlay .exit-note { margin-top: 12px; font-size: 13px; color: #E4C27A; font-weight: 600; }
-  `;
-  document.head.appendChild(style);
-
-  const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WA_FEEDBACK_MESSAGE)}`;
-
-  const overlay = document.createElement("div");
-  overlay.id = "siteExpiredOverlay";
-  overlay.className = "hidden";
-  overlay.innerHTML = `
-    <div class="expired-card">
-      <div class="lock-icon" id="siteLockTrigger">🔒</div>
-      <h2>مبقاش موجود انا اسف 😞💔</h2>
-      <p>انا اسف علي كل حاجه وحشه شوفتيها معايا حقك تبعدي عني انا مكنتش استهلك ومحولتش افرحك بس انا اتكستر اوي امبارح ومش هقدر انسي اني مبقاش ليا مكان في حياتك انتي صح الانسان مش بزرار .</p>
-      <div class="expired-meta">لو يفرقلك ياريت تعرفيني 🙏🏻</div>
-      <div class="gate-actions">
-        <a class="gate-btn-wa" id="waFeedbackLink" href="${waHref}" target="_blank" rel="noopener noreferrer">💬 لو عايزه الموقع  </a>
-        <a class="gate-btn-primary" id="apologySiteLink" href="${APOLOGY_SITE_URL}" rel="noopener noreferrer">💌 روحي لموقع الاعتذار</a>
-        <button type="button" class="gate-btn-secondary" id="exitBrowserBtn">🚪  لو مش فارقلك تقدري تخرجي </button>
-      </div>
-      <div class="exit-note hidden" id="exitFallbackNote">المتصفح منع الإغلاق التلقائي — يمكنك إغلاق التبويب الآن.</div>
-    </div>
-  `;
-  document.body.appendChild(overlay);
-
-  function applyGateState() {
-    if (isSiteUnlocked()) {
-      overlay.classList.add("hidden");
-      document.body.classList.remove("site-locked");
-    } else {
-      overlay.classList.remove("hidden");
-      document.body.classList.add("site-locked");
-    }
-  }
-
-  document.getElementById("exitBrowserBtn")?.addEventListener("click", () => {
-    window.close();
-    setTimeout(() => {
-      const note = document.getElementById("exitFallbackNote");
-      if (note) note.classList.remove("hidden");
-      try {
-        window.location.replace("about:blank");
-      } catch {}
-    }, 150);
-  });
-
-  let lockTaps = 0;
-  let lockTimer = null;
-  document.getElementById("siteLockTrigger")?.addEventListener("click", () => {
-    lockTaps += 1;
-    clearTimeout(lockTimer);
-    lockTimer = setTimeout(() => { lockTaps = 0; }, 1200);
-    if (lockTaps >= 3) {
-      lockTaps = 0;
-      const entered = window.prompt("أدخل الرمز:");
-      if (entered !== null) window.unlockSite(entered.trim());
-    }
-  });
-
-  window.unlockSite = function (passcode) {
-    if (String(passcode || "").trim() === SITE_SECRET_PASSCODE) {
-      setSiteUnlocked(true);
-      applyGateState();
-      const bgMusic = document.getElementById("backgroundMusic");
-      const statusEl = document.getElementById("musicStatus");
-      if (bgMusic && bgMusic.paused) {
-        bgMusic.play().then(() => {
-          if (statusEl) {
-            statusEl.innerHTML = "🎵 <b>إنتي أجمل نساء الدنيا</b> ❤️";
-            statusEl.style.color = "#E4C27A";
-          }
-        }).catch(() => {});
-      }
-      celebrate(10);
-      return true;
-    }
-    return false;
-  };
-
-  window.lockSite = function () {
-    setSiteUnlocked(false);
-    applyGateState();
-  };
-
-  window.unlockBonusLetter = window.unlockSite;
-
-  document.addEventListener("keydown", (e) => {
-    if (e.altKey && e.shiftKey && (e.key === "B" || e.key === "b")) {
-      const entered = window.prompt("أدخل الرمز:");
-      if (entered !== null) window.unlockSite(entered.trim());
-    }
-  });
-
-  applyGateState();
-})();
 
 (function initNewYearExtras() {
   const KEYS = { challenges: "tasneem_2027_challenges_v1", yourTurn: "tasneem_2027_yourturn_v1" };
